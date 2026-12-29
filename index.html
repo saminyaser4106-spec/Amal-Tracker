@@ -11,6 +11,7 @@ section,.progress{background:white;border-radius:19px;border:1px solid #dfeae5;b
 <script>
 const $=s=>document.querySelector(s),n=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])
 const paths={
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 moon:'M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12Z M17 2v6m-3-3h6',
 home:'M3 10l9-8 9 8v11h-6v-7H9v7H3Z',chart:'M4 20V9m8 11V3m8 17v-7',
 cal:'M3 6q0-2 2-2h14q2 0 2 2v14H3ZM7 2v4m10-4v4M3 10h18',
@@ -30,7 +31,8 @@ const groups=[
 ['বর্জনীয়','shield','#a84d69','#fce9ee','মিথ্যা কথা বলা|অহংকার|হারাম খাদ্য|গীবত|চোখের গুনাহ']]
 // Preserve the original group IDs used by saved checkmarks.
 groups.push(['নামাজের অন্যান্য','mosque','#287784','#e1f3f5','জামাতে নামাজ আদায় (অন্তত ৩ ওয়াক্ত)|মসজিদে নামাজ আদায়|নফল নামাজ আদায়'])
-const order=s=>s<'2026-12-29'?[0,1,2,3,4,5]:[0,6,1,2,3,4,5]
+groups.push(['ইসলামিক জ্ঞান','book','#28689a','#e5f3ff','কুরআন শরীফ তেলাওয়াত|অর্থ বুঝে কুরআন শরীফের তেলাওয়াত|ইসলামিক জ্ঞান অর্জন|অন্যান্য'])
+const order=s=>s<'2026-12-29'?[0,1,2,3,4,5]:[0,7,6,1,2,3,4,5]
 const total=s=>order(s).reduce((sum,id)=>sum+groups[id][4].split('|').length,0)
 const progress=s=>(db[s]||[]).length*100/total(s)
 const now=()=>new Date(Date.now()+21600000).toISOString().slice(0,10),iso=d=>d.toISOString().slice(0,10),fmt=(s,opt)=>new Date(s).toLocaleDateString('bn-BD',{timeZone:'UTC',...opt})
@@ -68,10 +70,10 @@ let a=db[day]||[],pct=n(Math.round(progress(day)))+'%',all=order(day).every(i=>o
 let html='<div class="progress" aria-live="polite"><div class="ring" style="--value:'+progress(day)+'%"><b>'+pct+'</b></div><div><h2>'+(day==today?'আজকের অগ্রগতি':fmt(day,{day:'numeric',month:'long',year:'numeric'}))+'</h2><p>'+(historyPage&&!db[day]?'এই দিনে কোনো এন্ট্রি নেই':n(total(day))+'টির মধ্যে '+n(a.length)+'টি সম্পন্ন')+'</p><div class="bar"><div style="width:'+progress(day)+'%"></div></div></div></div>'
 if(error)html+='<p class="warn">ব্রাউজারে তথ্য সংরক্ষণ করা যাচ্ছে না।</p>'
 html+='<div class="line"><h2>'+(day==today?'আজকের আমল':'দিনের আমল')+'</h2><button class="link" onclick="opened='+(all?'[]':'order(day)')+';render()">'+(all?'সব গুটিয়ে রাখুন':'সব খুলুন')+'</button></div><div class="grid">'
-order(day).forEach(i=>{
+order(day).forEach((i,pos)=>{
 const [title,k,c,b,str]=groups[i]
 let items=str.split('|'),open=opened.includes(i),count=items.filter((_,j)=>a.includes(i+'_'+j)).length
-html+='<section style="--ink:'+c+';--bg:'+b+'"><button class="title" aria-expanded="'+open+'" onclick="expand('+i+')"><span class="icon">'+icon(k)+'</span><span>'+title+'</span><span class="badge">'+n(count)+'/'+n(items.length)+'</span><span class="'+(open?'flip':'')+'">'+icon('down')+'</span></button>'
+html+='<section style="--ink:'+c+';--bg:'+b+'"><button class="title" aria-expanded="'+open+'" onclick="expand('+i+')"><span class="icon">'+icon(k)+'</span><span>'+n(pos+1)+'। '+title+'</span><span class="badge">'+n(count)+'/'+n(items.length)+'</span><span class="'+(open?'flip':'')+'">'+icon('down')+'</span></button>'
 if(open){
 if(i==5)html+='<p class="note">আজ যেগুলো এড়িয়ে চলেছেন, সেগুলোতে টিক দিন।</p>'
 items.forEach((t,j)=>{
