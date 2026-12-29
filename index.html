@@ -1,0 +1,127 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#075c4c"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>আমলনামা</title>
+<style>
+@font-face{font-family:bn;src:url(NotoSansBengali-Regular.ttf)}@font-face{font-family:bn;font-weight:700;src:url(NotoSansBengali-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#173d35;font:16px/1.55 bn,sans-serif}button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}button:disabled{opacity:.35;cursor:default}svg{width:23px;height:23px;flex:none;vertical-align:middle}header,main{width:min(940px,92%);margin:auto}header,nav,button,.line,.progress,.brand,.icon{display:flex;align-items:center;gap:10px}header,.line{justify-content:space-between}header{height:80px}.brand{font-size:25px;font-weight:bold;color:#096752}.brand svg{width:35px;height:35px}nav button{padding:10px 23px;border-radius:30px;font-weight:bold;color:#57716b}nav .active{background:#096b55;color:white}
+.hero{background:linear-gradient(90deg,#002f2e66,transparent 75%),url(sky.webp) center 42%/cover;border-radius:24px;padding:38px;color:white;display:flex;flex-direction:column;justify-content:center;min-height:255px}.hero b{font-size:32px;margin:6px 0}.hero span{color:#ffe3a8;display:flex;align-items:center;gap:9px;font-size:18px}.hero small{font-size:17px}
+section,.progress{background:white;border-radius:19px;border:1px solid #dfeae5;box-shadow:0 4px 12px #164c3805;overflow:hidden}.progress{margin:18px 0 26px;padding:20px 26px;gap:22px}.ring{background:conic-gradient(#0b896b var(--value),#e4f1eb 0);border-radius:50%;padding:7px}.ring b{display:grid;place-items:center;background:white;border-radius:50%;width:70px;height:70px;color:#08735a;font-size:23px}h2,h3{margin:0;font-size:20px}p{margin:4px 0;color:#59736d}.progress>div:last-child{flex:1}.bar{background:#e8f1ed;border-radius:10px;height:7px;overflow:hidden;margin-top:10px}.bar div{background:#159473;height:100%;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:12px}section{padding:0 20px}.title,.item{width:100%;text-align:left;min-height:61px;gap:13px}.title{font-size:18px;font-weight:bold;min-height:73px}.title>span:nth-child(2),.item>span:nth-child(2){flex:1}.icon{width:39px;height:39px;border-radius:13px;justify-content:center;color:var(--ink);background:var(--bg)}.badge{font-size:14px;color:#16715a;background:#ecf7f1;padding:3px 11px;border-radius:14px}.item{border-top:1px solid #edf1ef;padding:10px 0;font-size:17px}.item>svg{margin:0 8px;color:var(--ink)}.box{width:26px;height:26px;border:1.6px solid #b8cdc5;border-radius:8px;color:transparent;display:grid;place-items:center}.done .box{background:#0c8061;color:white;border-color:transparent}.done{color:#08785a}.title:hover,.item:hover{background:#f8fbfa}.flip{transform:rotate(180deg)}.link{color:#08735a;font-size:15px;padding:7px}.note{font-size:14px;padding-bottom:10px}footer{text-align:center;color:#62756f;font-size:14px;padding:26px 0 45px}#records{margin-top:18px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px;margin:14px 0}.calendar button{flex-direction:column;gap:1px;padding:6px 0;border-radius:10px;background:#f4f7f6}.calendar .logged{background:#e0f2e9;color:#09654e}.calendar .picked{background:#086853;color:white}.calendar small{font-size:13px}.monthly{padding:18px}.monthly button svg{margin:7px}.stats{margin:12px 0;font-size:15px}.summary{padding:18px;margin:15px 0}.summary .line{margin:10px 0}.warn{color:#a22}
+@media(max-width:680px){header{height:63px}.brand{font-size:22px}.brand svg{width:30px}nav{position:fixed;bottom:0;left:0;right:0;background:white;padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 -3px 20px #0f453211;justify-content:space-around}nav button{flex-direction:column;gap:1px;padding:4px;width:43%;font-size:14px}nav .active{background:#e7f6ef;color:#08664f;border-radius:16px}.hero{padding:19px;min-height:170px;border-radius:19px;background-position:62% center;background-image:linear-gradient(90deg,#013633df,#00373188 49%,transparent 80%),url(sky.webp)}.hero b{font-size:clamp(19px,5.5vw,26px)}.hero small,.hero span{font-size:15px}.hero span svg{width:18px}.grid{grid-template-columns:1fr;gap:12px;margin-top:6px}section{padding:0 15px}.progress{margin:13px 0 15px;padding:15px;gap:15px}.ring b{width:60px;height:60px;font-size:20px}h2,h3{font-size:18px}.progress p{font-size:14px}.title{min-height:64px}.item{min-height:55px}footer{padding-bottom:116px}.monthly{padding:12px}.calendar{gap:3px}.stats{font-size:14px}}
+.tools{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 0}.tools button,#install{border:1px solid #b2d7ca;border-radius:14px;padding:10px 14px;color:#08674f;font-size:15px;background:white}#status{text-align:center;font-size:14px;margin-top:14px}#install{margin-left:auto}#install[hidden]{display:none}footer{padding-top:12px}
+</style>
+<header><div class="brand"></div><button id="install" hidden onclick="installApp()">ইনস্টল</button><nav></nav></header><main><div class="hero"></div><div id="records"></div><div id="list"></div><div class="tools"><button onclick="backup()">ব্যাকআপ নিন</button><button onclick="document.getElementById('file').click()">ব্যাকআপ ফিরিয়ে আনুন</button></div><input type="file" id="file" accept=".json,application/json" hidden onchange="restore(this)"><div id="status" role="status"></div><footer></footer></main>
+<script>
+const $=s=>document.querySelector(s),n=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])
+const paths={
+moon:'M20 15A9 9 0 0 1 9 3a9.3 9.3 0 1 0 11 12Z M17 2v6m-3-3h6',
+home:'M3 10l9-8 9 8v11h-6v-7H9v7H3Z',chart:'M4 20V9m8 11V3m8 17v-7',
+cal:'M3 6q0-2 2-2h14q2 0 2 2v14H3ZM7 2v4m10-4v4M3 10h18',
+mosque:'M2 21h20M5 21v-9h14v9M6 12Q3 9 12 4q9 5 6 8M12 4V2M9 21v-4q3-5 6 0v4M2 21V8m20 13V8',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+rise:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2m-3 3 3-3 3 3M3 9l2 2m14 0 2-2',
+set:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V2M9 5l3 3 3-3M3 9l2 2m14 0 2-2',
+bead:'M9 18a8 8 0 1 1 6 0M10 17h4v3h-4zM12 20v3M7 5l2 3m8-3-2 3M4 11h3m10 0h3',
+heart:'M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z',shield:'M12 2 3 6q0 12 9 16 9-4 9-16ZM8 12l3 3 5-6',down:'M6 9l6 6 6-6',check:'M5 12l5 5 9-10',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const groups=[
+['নামাজ','mosque','#09765b','#dcf4ea','ফজর|যোহর|আসর|মাগরিব|এশা'],
+['সকাল ও সন্ধ্যার আমল','sun','#bb7621','#fff2da','সকাল বেলার আমল|সন্ধ্যা বেলার আমল|আসমাউল হুসনা|দরুদ শরীফ'],
+['জিকির','bead','#7363a4','#f1ecfc','আল্লাহু আকবর, আলহামদুলিল্লাহ, সুবহানাল্লাহ|সুবহানাল্লাহি ওয়া বিহামদিহি…|ইস্তেগফার'],
+['ঘুমানোর আগে','moon','#476faa','#e6f0ff','আয়াতুল কুরসী|সূরা বাকারার শেষ দুই আয়াত|সূরা ইখলাস, সূরা ফালাক ও সূরা নাস'],
+['করণীয়','heart','#b35d4a','#ffede6','বাবা-মার খোঁজখবর|স্ত্রীর হক আদায়|আত্মীয়দের খোঁজখবর|সাদাকা করা|সালামের প্রসার করা'],
+['বর্জনীয়','shield','#a84d69','#fce9ee','মিথ্যা কথা বলা|অহংকার|হারাম খাদ্য|গীবত|চোখের গুনাহ']]
+// Preserve the original group IDs used by saved checkmarks.
+groups.push(['নামাজের অন্যান্য','mosque','#287784','#e1f3f5','জামাতে নামাজ আদায় (অন্তত ৩ ওয়াক্ত)|মসজিদে নামাজ আদায়|নফল নামাজ আদায়'])
+const order=s=>s<'2026-12-29'?[0,1,2,3,4,5]:[0,6,1,2,3,4,5]
+const total=s=>order(s).reduce((sum,id)=>sum+groups[id][4].split('|').length,0)
+const progress=s=>(db[s]||[]).length*100/total(s)
+const now=()=>new Date(Date.now()+21600000).toISOString().slice(0,10),iso=d=>d.toISOString().slice(0,10),fmt=(s,opt)=>new Date(s).toLocaleDateString('bn-BD',{timeZone:'UTC',...opt})
+let today=now(),day=today,historyPage=false,opened=order(today).slice(0,2),db={},error=false
+try{db=JSON.parse(localStorage.getItem('amal-v1')||'{}')}catch{error=true}
+function dates(s){
+let d=new Date(s),y=d.getUTCFullYear(),by=y-(s.slice(5)<'04-14'?594:593),i=0,left=(d-Date.UTC(by+593,3,14))/86400000
+let lengths=[31,31,31,31,31,31,30,30,30,30,new Date(Date.UTC(by+594,1,29)).getUTCMonth()==1?30:29,30]
+while(left>=lengths[i])left-=lengths[i++]
+let bang=n(left+1)+' '+'বৈশাখ জ্যৈষ্ঠ আষাঢ় শ্রাবণ ভাদ্র আশ্বিন কার্তিক অগ্রহায়ণ পৌষ মাঘ ফাল্গুন চৈত্র'.split(' ')[i]+' '+n(by)+' বঙ্গাব্দ'
+let h=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d).map(a=>[a.type,a.value]))
+let hij=n(h.day)+' '+['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ'][h.month-1]+' '+n(h.year)+' হিজরি'
+$('.hero').innerHTML='<span>'+icon('cal')+fmt(s,{weekday:'long'})+'</span><b>'+hij+'</b><small>'+fmt(s,{day:'numeric',month:'long',year:'numeric'})+'</small><small>'+bang+'</small>'
+}
+$('.brand').innerHTML=icon('moon')+'আমলনামা'
+function go(v){historyPage=v;day=today;opened=order(today).slice(0,2);render();scrollTo(0,0)}
+function toggle(k){let a=new Set(db[day]);a.has(k)?a.delete(k):a.add(k);db[day]=[...a];try{localStorage.setItem('amal-v1',JSON.stringify(db));error=false}catch{error=true}render();$('#i'+k).focus({preventScroll:true})}
+function expand(i){opened=opened.includes(i)?opened.filter(x=>x!==i):[...opened,i];render()}
+function record(s){day=s;render()}
+function shift(m){let d=new Date(day);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+m);record(iso(d))}
+function calendar(){
+let prefix=day.slice(0,7),first=new Date(prefix+'-01'),last=new Date(first);last.setUTCMonth(last.getUTCMonth()+1,0)
+let keys=Object.keys(db).filter(s=>s.startsWith(prefix)),avg=keys.length?n(Math.round(keys.reduce((a,k)=>a+progress(k),0)/keys.length))+'%':'—'
+let cells='রবি সোম মঙ্গল বুধ বৃহ শুক শনি'.split(' ').map(x=>'<small>'+x+'</small>').join('')+'<div></div>'.repeat(first.getUTCDay())
+for(let i=1;i<=last.getUTCDate();i++){
+let s=prefix+'-'+String(i).padStart(2,'0')
+cells+='<button class="'+(day==s?'picked':db[s]?'logged':'')+'" '+(s>today?'disabled':'')+' onclick="record(this.value)" value="'+s+'">'+n(i)+'<small>'+(db[s]?n(Math.round(progress(s)))+'%':'—')+'</small></button>'}
+return '<section class="monthly"><div class="line"><button aria-label="আগের মাস" onclick="shift(-1)">'+icon('prev')+'</button><h2>'+fmt(day,{month:'long',year:'numeric'})+'</h2><button aria-label="পরের মাস" onclick="shift(1)" '+(prefix===today.slice(0,7)?'disabled':'')+'>'+icon('next')+'</button></div><div class="line stats">এন্ট্রি আছে '+n(keys.length)+' দিন <b>এন্ট্রির গড় '+avg+'</b></div><div class="calendar">'+cells+'</div><div class="line"><small>— এন্ট্রি নেই</small><button class="link" onclick="record(today)">আজকের তারিখ</button></div></section>'
+}
+function render(){
+dates(day)
+$('nav').innerHTML=[['home','আজ'],['chart','রেকর্ড']].map(([k,t],i)=>'<button class="'+(i==historyPage?'active':'')+'" onclick="go('+!!i+')">'+icon(k)+t+'</button>').join('')
+$('#records').innerHTML=historyPage?calendar():''
+let a=db[day]||[],pct=n(Math.round(progress(day)))+'%',all=order(day).every(i=>opened.includes(i))
+let html='<div class="progress" aria-live="polite"><div class="ring" style="--value:'+progress(day)+'%"><b>'+pct+'</b></div><div><h2>'+(day==today?'আজকের অগ্রগতি':fmt(day,{day:'numeric',month:'long',year:'numeric'}))+'</h2><p>'+(historyPage&&!db[day]?'এই দিনে কোনো এন্ট্রি নেই':n(total(day))+'টির মধ্যে '+n(a.length)+'টি সম্পন্ন')+'</p><div class="bar"><div style="width:'+progress(day)+'%"></div></div></div></div>'
+if(error)html+='<p class="warn">ব্রাউজারে তথ্য সংরক্ষণ করা যাচ্ছে না।</p>'
+html+='<div class="line"><h2>'+(day==today?'আজকের আমল':'দিনের আমল')+'</h2><button class="link" onclick="opened='+(all?'[]':'order(day)')+';render()">'+(all?'সব গুটিয়ে রাখুন':'সব খুলুন')+'</button></div><div class="grid">'
+order(day).forEach(i=>{
+const [title,k,c,b,str]=groups[i]
+let items=str.split('|'),open=opened.includes(i),count=items.filter((_,j)=>a.includes(i+'_'+j)).length
+html+='<section style="--ink:'+c+';--bg:'+b+'"><button class="title" aria-expanded="'+open+'" onclick="expand('+i+')"><span class="icon">'+icon(k)+'</span><span>'+title+'</span><span class="badge">'+n(count)+'/'+n(items.length)+'</span><span class="'+(open?'flip':'')+'">'+icon('down')+'</span></button>'
+if(open){
+if(i==5)html+='<p class="note">আজ যেগুলো এড়িয়ে চলেছেন, সেগুলোতে টিক দিন।</p>'
+items.forEach((t,j)=>{
+let key=i+'_'+j,done=a.includes(key)
+html+='<button id="i'+key+'" class="item '+(done?'done':'')+'" aria-pressed="'+done+'" value="'+key+'" onclick="toggle(this.value)">'+icon(i===0?['rise','sun','sun','set','moon'][j]:k)+'<span>'+t+'</span><span class="box">'+icon('check')+'</span></button>'})}
+html+='</section>'})
+$('#list').innerHTML=html+'</div>'
+$('footer').innerHTML='তথ্য এই ব্রাউজারে সংরক্ষিত থাকে।<br>বাংলাদেশ সময় অনুযায়ী দিন পরিবর্তন হয়।<br>চাঁদ দেখার ওপর হিজরি তারিখ ভিন্ন হতে পারে।'
+}
+function backup(){
+ const file=new Blob([JSON.stringify({app:'amal-v1',records:db})],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='amal-'+now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function merged(data){
+ if(data?.app!=='amal-v1'||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw Error()
+ const result={...db}
+ for(const [date,items] of Object.entries(data.records)){
+  if(!/^\d{4}-\d\d-\d\d$/.test(date)||iso(new Date(date))!==date||date>now()||!Array.isArray(items))throw Error()
+  const ids=order(date).flatMap(i=>groups[i][4].split('|').map((_,j)=>i+'_'+j))
+  if(items.some(k=>!ids.includes(k)))throw Error()
+  result[date]=[...new Set([...(db[date]||[]),...items])]
+ }
+ return result
+}
+async function restore(input){
+ const file=input.files[0];if(!file)return
+ input.value=''
+ try{
+  const data=JSON.parse(await file.text()),result=merged(data)
+  if(!confirm(n(Object.keys(data.records).length)+' দিনের ব্যাকআপ যোগ করবেন? একই দিনে দুই তালিকার সব টিক রাখা হবে।'))return
+  localStorage.setItem('amal-v1',JSON.stringify(result));db=result;error=false;render();alert('ব্যাকআপ যোগ হয়েছে।')
+ }catch{alert('ব্যাকআপ নেওয়া যায়নি। ফাইল ও ব্রাউজারের স্টোরেজ পরীক্ষা করুন।')}
+}
+function refresh(){if(today!=now()){today=now();if(!historyPage)day=today;render()}}
+setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh)
+window.onstorage=e=>{if(e.key==='amal-v1'){db=JSON.parse(e.newValue||'{}');render()}}
+render()
+let promptEvent
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('#install').hidden=false})
+window.addEventListener('appinstalled',()=>{$('#install').hidden=true})
+function installApp(){
+ if(promptEvent){promptEvent.prompt();promptEvent=null;return}
+ alert('iPhone হলে Safari-তে Share থেকে Add to Home Screen বেছে নিন। Android হলে Chrome মেনু থেকে Add to Home screen বা Install app বেছে নিন।')
+}
+if(!window.matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('#install').hidden=false
+const statusBox=$('#status')
+statusBox.textContent='অফলাইনে ব্যবহারের জন্য প্রস্তুত হচ্ছে…'
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+ statusBox.textContent='✓ অফলাইনে ব্যবহারের জন্য প্রস্তুত'
+ }).catch(()=>statusBox.textContent='অফলাইন সেটআপ হয়নি। ইন্টারনেট চালু করে আবার খুলুন।')
+}else statusBox.textContent='অফলাইন ইনস্টলের জন্য HTTPS লিংক ব্যবহার করুন।'
+</script></html>
